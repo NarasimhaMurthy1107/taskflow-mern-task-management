@@ -235,7 +235,14 @@ cd ../frontend
 npm install
 ```
 
-### Configure MongoDB Atlas & Environment Variables
+### Configure Local MongoDB or MongoDB Atlas
+
+TaskFlow supports two ways to run MongoDB locally:
+
+#### Option A: Zero-Config Local Mode (No External Account Required)
+Set `MONGO_URI=local` in `backend/.env` during development (`NODE_ENV=development`). On startup, `backend/config/db.js` launches a persistent local MongoDB instance storing data inside `backend/.local-db/` (gitignored).
+
+#### Option B: MongoDB Atlas (Cloud Database)
 1. Create a free cluster in [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
 2. Under **Database Access**, create a database user with read/write permissions.
 3. Under **Network Access**, allow your current IP address (or `0.0.0.0/0` for local development).
