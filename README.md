@@ -306,25 +306,26 @@ npm run build
 
 ## 12. Screenshots
 
-> Capture real screenshots after connecting your MongoDB Atlas cluster and starting both servers locally (`http://localhost:3000`), save them under `docs/screenshots/`, and embed them below before pushing to GitHub:
-> - Dashboard overview (`docs/screenshots/dashboard.png`)
-> - My Tasks table & filters (`docs/screenshots/tasks.png`)
-> - Task Details view (`docs/screenshots/task-details.png`)
-> - Login / Registration screen (`docs/screenshots/auth.png`)
+### Login Page (`http://localhost:3000/login`)
+![TaskFlow Login Page](./docs/screenshots/login.png)
+
+### Dashboard Overview (`http://localhost:3000/dashboard`)
+![TaskFlow Dashboard Overview](./docs/screenshots/dashboard.png)
+
+*(Add additional screenshots of My Tasks and Task Details under `docs/screenshots/` as desired.)*
 
 ---
 
 ## 13. AI Development Experience (Code0 VS Code Extension)
 
-> **Note:** Complete these placeholders from your actual [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) sessions inside Visual Studio Code before pushing to GitHub. Full activity templates are available in [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md).
+During development and review in Visual Studio Code, I used the **CodeZero (`frigga.code0`)** extension across **4 structured activities** (full logs in [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)):
 
-- **How Code0 Was Used:** `[Summarize how you used Code0 in VS Code while reviewing, building, or debugging TaskFlow]`
-- **Specific Tasks Assisted by Code0 (3–5 Tasks):**
-  1. **Architecture & MVC Planning:** `[Describe Code0 input, what you independently verified, and the outcome]`
-  2. **React Component Development:** `[Describe Code0 input, what you independently verified, and the outcome]`
-  3. **Express REST API & Auth Middleware:** `[Describe Code0 input, what you independently verified, and the outcome]`
-  4. **MongoDB Schema & Analytics Queries:** `[Describe Code0 input, what you independently verified, and the outcome]`
-  5. **Testing & Debugging:** `[Describe Code0 input, what you independently verified, and the outcome]`
+- **How Code0 Was Used:** Used CodeZero inside the `TaskFlow` VS Code workspace to trace backend request flows, run a multi-file JWT/authentication security audit, inspect MongoDB schema indexing and analytics queries, and plan integration test improvements.
+- **Specific Tasks Assisted by Code0:**
+  1. **MVC Request Flow Tracing (`taskRoutes.js` → `taskController.js` → `Task.js`):** Traced `/api/tasks` mounting in `app.js`, `router.use(protect)` middleware ordering, and controller-to-Mongoose execution; independently verified route ordering (`/stats` before `/:id`).
+  2. **Authentication & Error-Handling Security Audit:** Audited `authMiddleware.js`, `authController.js`, and `errorMiddleware.js`. CodeZero confirmed bcrypt hashing (cost 10) and password exclusion, and surfaced recommendations around logout token revocation, `SameSite=Lax`/CSRF protection, login throttling, and error status normalization.
+  3. **MongoDB Indexing & `/api/tasks/stats` Inspection:** Verified user-scoped compound indexes in `Task.js` and live computation of `weeklyCompletion`, `overdueList`, and `upcomingDeadlines` in `taskController.js`.
+  4. **UTC Boundary Test Planning (`backend/tests/task.test.js`):** Generated a focused regression test plan (*"Cover task stats UTC boundary"*) to validate how due dates falling on the current UTC day are classified between overdue and upcoming deadlines.
 
 ---
 

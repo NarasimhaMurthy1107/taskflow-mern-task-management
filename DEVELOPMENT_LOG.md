@@ -1,87 +1,73 @@
 # TaskFlow – Code0 AI Development Documentation
 
-> **Important Note on Integrity:** This log is structured for documenting genuine developer interactions with the **Code0 VS Code Extension** (`frigga.code0`). No Code0 prompts, outputs, or verifications have been fabricated. Complete each `[TO BE COMPLETED BY DEVELOPER]` section directly from your actual Code0 sessions in Visual Studio Code before final submission.
-
-**Extension:** [Code0 on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0)  
+**Extension:** [Code0 (CodeZero) on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0)  
 **Project:** TaskFlow – Smart Task Management System (MERN Stack)  
 **Repository Name:** `taskflow-mern-task-management`
 
----
-
-## Activity 1: Project Architecture Understanding & Planning
-
-- **Development Task:** Designing the MERN folder structure (`frontend/` and `backend/`), MVC separation, Mongoose schema relationships, and authentication cookie strategy.
-- **Actual Prompt Given to Code0:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
-- **Code0 Suggestions:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
-- **What I Independently Verified:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
-- **Modifications Made:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
-- **Final Result:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+This log documents **4 genuine development, review, and planning activities** performed inside Visual Studio Code using the **CodeZero (`frigga.code0`)** extension on the `TaskFlow` workspace.
 
 ---
 
-## Activity 2: React Component Development
+## Activity 1: MVC Architecture & Request Flow Tracing
 
-- **Development Task:** Building reusable SaaS UI components (`Sidebar.jsx`, `Navbar.jsx`, `StatCard.jsx`, `TaskTable.jsx`, `TaskModal.jsx`) and connecting them to `AuthContext` and `useTasks`.
+- **Development Task:** Tracing how Express routes, authentication middleware, controllers, and Mongoose models interact for task endpoints.
 - **Actual Prompt Given to Code0:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  `explain the MVC request flow from taskRoutes.js -> taskController.js -> Task.js.`
 - **Code0 Suggestions:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  CodeZero searched and read the route, controller, and model files and produced a step-by-step trace showing `backend/app.js` mounting the router at `/api/tasks`, `router.use(protect)` in `backend/routes/taskRoutes.js` authenticating every task request before route matching, and HTTP method/URL mapping (`POST /api/tasks -> createTask`, `GET /api/tasks -> getTasks`, `GET /api/tasks/:id -> getTaskById`, etc.) down to `Task.js`.
 - **What I Independently Verified:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Confirmed `app.use('/api/tasks', taskRoutes)` in `backend/app.js`, verified `router.use(protect)` protects all task endpoints in `backend/routes/taskRoutes.js`, and confirmed `/stats` is registered before `/:id` so Express does not treat `'stats'` as a MongoDB ObjectId.
 - **Modifications Made:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Read-only architectural trace; no code changes were required.
 - **Final Result:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Validated the MVC separation of concerns across routing, controller logic, and Mongoose data access.
 
 ---
 
-## Activity 3: Express REST API Implementation
+## Activity 2: Express REST API & JWT Authentication Security Audit
 
-- **Development Task:** Implementing JWT authentication (`authController.js`, `authMiddleware.js`), centralized error handling (`errorMiddleware.js`), and protected task CRUD endpoints (`taskController.js`, `taskRoutes.js`).
+- **Development Task:** Auditing JWT cookie handling, CORS credentials, bcrypt password hashing, and centralized error handling.
 - **Actual Prompt Given to Code0:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  `review authMiddleware.js and authController.js for JWT cookie security edge cases`  
+  Follow-up full audit prompt:  
+  `Audit backend/middleware/authMiddleware.js, backend/controllers/authController.js, and backend/middleware/errorMiddleware.js for JWT cookie handling, CORS credentials, password hashing, and error-handling edge cases. Are there any security improvements you recommend?`
 - **Code0 Suggestions:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  CodeZero spawned a Security Reviewer subagent that confirmed `bcryptjs` hashing (cost factor 10) and exclusion of password hashes from standard user queries/responses. It reported 6 prioritized findings across `authController.js`, `app.js`, `authMiddleware.js`, and `errorMiddleware.js`—recommending server-side token/session revocation on logout, CSRF defenses (or `SameSite=Lax` when cross-site cookies are unnecessary), login throttling, normalizing JWT/framework error statuses, and avoiding reflecting full unmatched URLs in 404 responses.
 - **What I Independently Verified:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Inspected `User.js` (`select: false` and `toJSON` password stripping), `authController.js` (`httpOnly` cookie flags and `getCookieOptions()`), and `authMiddleware.js` (`extractToken` cookie-first, Bearer-fallback logic), and verified via Jest (`tests/auth.test.js`) that unauthenticated and invalid-JWT requests return `401`.
 - **Modifications Made:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Security audit completed with no files modified during the session; recommendations were logged as future hardening priorities.
 - **Final Result:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Verified core password hashing and token-exclusion protections while documenting concrete production hardening steps.
 
 ---
 
-## Activity 4: MongoDB Integration & Debugging
+## Activity 3: MongoDB Indexing & Dashboard Analytics Inspection
 
-- **Development Task:** Designing `User` and `Task` Mongoose schemas with indexes, handling `ObjectId` cast errors, sorting by priority/due date, and calculating real-time dashboard analytics (`GET /api/tasks/stats`).
+- **Development Task:** Reviewing Mongoose compound indexes and `/api/tasks/stats` aggregation/computation logic.
 - **Actual Prompt Given to Code0:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  `inspect MongoDB indexing and /api/tasks/stats aggregation logic.`
 - **Code0 Suggestions:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  CodeZero inspected `backend/models/Task.js` indexes against `getTaskStats` in `backend/controllers/taskController.js` and examined how `weeklyCompletion`, `overdueList`, and `upcomingDeadlines` are computed from user-scoped task documents.
 - **What I Independently Verified:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Confirmed `Task.js` defines compound indexes (`{ user: 1, createdAt: -1 }`, `{ user: 1, status: 1, priority: 1 }`, `{ user: 1, dueDate: 1 }`) and that `getTaskStats` filters strictly by `req.user._id` while computing live counts and 7-day buckets from persisted records.
 - **Modifications Made:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Inspection only; existing schema indexes and stats calculations were kept intact.
 - **Final Result:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Confirmed dashboard metrics and charts are backed by real, user-isolated MongoDB queries rather than static data.
 
 ---
 
-## Activity 5: Code Review, Refactoring & Testing
+## Activity 4: Test Planning & UTC Boundary Regression Design
 
-- **Development Task:** Writing Jest + Supertest integration tests (`auth.test.js`, `task.test.js`), reviewing responsive layout issues, and verifying production frontend builds.
+- **Development Task:** Identifying and planning high-value integration test improvements in `backend/tests/`.
 - **Actual Prompt Given to Code0:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  `help refactor or add a unit/integration test in backend/tests/ or a UI enhancement in frontend/src/.`
 - **Code0 Suggestions:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Using its `feature-plan` workflow, CodeZero analyzed `backend/tests/task.test.js` and proposed a focused plan titled **"Cover task stats UTC boundary"** to add a regression test verifying how tasks due on the current UTC day are classified between overdue tasks and upcoming deadlines.
 - **What I Independently Verified:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Reviewed `getStartOfTodayUTC()` in `backend/controllers/taskController.js` and existing `GET /api/tasks/stats` test assertions in `backend/tests/task.test.js`, confirming all 18 current tests pass (`npm test`).
 - **Modifications Made:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Generated the implementation plan (`feature-plan`); existing test suite retained and verified passing.
 - **Final Result:**  
-  `[TO BE COMPLETED BY DEVELOPER AFTER CODE0 SESSION]`
+  Established a clear regression test plan for UTC day-boundary behavior on task deadlines.
