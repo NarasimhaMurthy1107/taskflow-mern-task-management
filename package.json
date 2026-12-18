@@ -1,0 +1,23 @@
+{
+  "name": "taskflow-mern-task-management",
+  "version": "1.0.0",
+  "description": "TaskFlow - Smart Task Management System (MERN Stack)",
+  "private": true,
+  "scripts": {
+    "install:backend": "npm install --prefix backend",
+    "install:frontend": "npm install --prefix frontend",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm start --prefix frontend",
+    "test:backend": "npm test --prefix backend"
+  },
+  "keywords": [
+    "mern",
+    "task-management",
+    "react",
+    "express",
+    "mongodb",
+    "tailwindcss"
+  ],
+  "license": "MIT"
+}
