@@ -312,7 +312,11 @@ npm run build
 ### Dashboard Overview (`http://localhost:3000/dashboard`)
 ![TaskFlow Dashboard Overview](./docs/screenshots/dashboard.png)
 
-*(Add additional screenshots of My Tasks and Task Details under `docs/screenshots/` as desired.)*
+### Dashboard Analytics Charts (`http://localhost:3000/dashboard`)
+![TaskFlow Analytics Charts](./docs/screenshots/analytics.png)
+
+### My Tasks Table & Filters (`http://localhost:3000/tasks`)
+![TaskFlow My Tasks Table](./docs/screenshots/tasks.png)
 
 ---
 
